@@ -13,8 +13,8 @@ export default {
   },
   computed: {
     experience() {
-      const destinationSlug = this.$route.params.slug
-      const experienceSlug = this.$route.params.experienceSlug
+      const destinationSlug = this.slug || this.$route.params.slug
+      const experienceSlug = this.experienceSlug || this.$route.params.experienceSlug
 
       const destination = this.destinations.find(dest => dest.slug === destinationSlug)
       if (destination) {

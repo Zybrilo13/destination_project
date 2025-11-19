@@ -1,14 +1,8 @@
 <script>
 import dataDestinations from '@/data.json'
-import router from "@/router/index.js";
 
 export default {
   name: "DestinationView",
-  methods: {
-    router() {
-      return router
-    }
-  },
   data() {
     return {
       destinations: dataDestinations.destinations,
@@ -23,7 +17,7 @@ export default {
 }
 </script>
 <template>
-  <div class="destination">
+  <div v-if="destination" class="destination">
     <button @click="$router.back()">GO BACK</button>
     <h1>{{ destination.name }}</h1>
     <img :src="'/images/' + destination.image" :alt="destination.name">
@@ -44,6 +38,11 @@ export default {
       </div>
     </div>
     <router-view></router-view>
+  </div>
+  
+  <div v-else class="not-found">
+    <p>Destination not found.</p>
+    <button @click="$router.push('/')">Go home</button>
   </div>
 
 </template>
